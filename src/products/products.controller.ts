@@ -8,17 +8,17 @@ import { UpdateProductDto } from './dto/update-product.dto';
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  @Get('products')
+  @Get('all')
   async findAll(): Promise<Product[]> {
     return await this.productsService.findAll();
   }
 
-  @Get('product/:id')
+  @Get(':id')
   async findOne(@Param('id') id: string): Promise<Product> {
     return await this.productsService.findOne(+id);
   }
 
-  @Post('create')
+  @Post('register')
   async create(@Body() createProductDto: CreateProductDto): Promise<Product> {
     return await this.productsService.create(createProductDto);
   }

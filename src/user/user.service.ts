@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UserDTO } from 'src/user/DTOs/UserDTO';
 import { User } from 'src/user/entities/User.entity';
@@ -28,7 +28,7 @@ export class UserService {
             where: { id}
     })
         if (!user) {
-            throw new Error('User not found');
+            throw new NotFoundException('User not found');
         }
         return user;
     }
@@ -53,7 +53,7 @@ export class UserService {
     async update(id: number, user: UserDTO): Promise<User> {
         const userUpdate = await this.getOne(id);
         if (!userUpdate) {
-            throw new Error('User not found');
+            throw new NotFoundException('User not found');
         }   
         const userToUpdate = {
             ...userUpdate,
